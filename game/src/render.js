@@ -370,24 +370,24 @@ export function render(ctx, game) {
   sky.addColorStop(1, NIGHT_BOTTOM);
   ctx.fillStyle = sky;
   ctx.fillRect(0, 0, WORLD.width, WORLD.height);
-  // moon — high over the west yard, clear of the farmhouse
+  // moon — high over the west yard, clear of the farmhouse and the gate
   ctx.save();
-  const moon = ctx.createRadialGradient(350, 60, 6, 350, 60, 60);
+  const moon = ctx.createRadialGradient(180, 70, 6, 180, 70, 60);
   moon.addColorStop(0, 'rgba(255, 248, 214, 0.9)');
   moon.addColorStop(0.35, 'rgba(255, 244, 200, 0.28)');
   moon.addColorStop(1, 'rgba(255, 244, 200, 0)');
   ctx.fillStyle = moon;
   ctx.beginPath();
-  ctx.arc(350, 60, 60, 0, Math.PI * 2);
+  ctx.arc(180, 70, 60, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = '#fff6d2';
   ctx.beginPath();
-  ctx.arc(350, 60, 26, 0, Math.PI * 2);
+  ctx.arc(180, 70, 26, 0, Math.PI * 2);
   ctx.fill();
   ctx.fillStyle = 'rgba(210, 200, 160, 0.5)';
   ctx.beginPath();
-  ctx.arc(342, 54, 5, 0, Math.PI * 2);
-  ctx.arc(360, 68, 4, 0, Math.PI * 2);
+  ctx.arc(172, 64, 5, 0, Math.PI * 2);
+  ctx.arc(190, 78, 4, 0, Math.PI * 2);
   ctx.fill();
   ctx.restore();
   // ground
@@ -678,7 +678,7 @@ function drawTitle(ctx, game, hover) {
   ctx.fillText('or end up as Thanksgiving dinner.', 480, 272);
   ctx.fillStyle = '#cfe3ff';
   ctx.font = '15px system-ui, sans-serif';
-  ctx.fillText('WASD / arrows — move      SHIFT — sneak (slow + quiet)', 480, 312);
+  ctx.fillText('WASD / arrows — move      SHIFT — sneak (slow, quiet, hard to spot)', 480, 312);
   ctx.fillText('SPACE — dash (fast + loud)      M — mute', 480, 336);
   ctx.fillText('Hide in haystacks and bushes. Grab 3 keys, dodge the', 480, 366);
   ctx.fillText('flashlight, the guard dog, the oven heat and the knife.', 480, 390);

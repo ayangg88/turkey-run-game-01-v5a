@@ -22,7 +22,7 @@ Sneak out of the coop under moonlight. Stay out of the farmer's flashlight cone 
 | Key | Action |
 | --- | --- |
 | WASD / Arrow keys | Move |
-| Shift (hold) | Sneak — slow and quiet |
+| Shift (hold) | Sneak — slow, quiet, and harder to spot in the cones |
 | Space | Dash — fast and loud (short cooldown) |
 | Enter / Click | Start, restart |
 | R | Restart after being caught or escaping |

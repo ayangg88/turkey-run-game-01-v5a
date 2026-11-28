@@ -5,24 +5,27 @@
 export const WORLD = {
   width: 960,
   height: 600,
-  dawnSeconds: 150,
+  dawnSeconds: 180,
   keysNeeded: 3,
   startLives: 3,
-  gate: { x: 868, y: 0, w: 72, h: 26 },
+  // The gate sits on the top fence in open yard, clear of the farmhouse:
+  // the house spans x 696..924, so a gate above it would be unreachable
+  // (the turkey's radius cannot fit between the house top and the fence).
+  gate: { x: 380, y: 0, w: 72, h: 26 },
   coop: { x: 36, y: 452, w: 168, h: 112 },
   spawn: { x: 120, y: 500 },
   house: { x: 696, y: 36, w: 228, h: 148 },
   oven: { x: 736, y: 58, w: 96, h: 56, heat: 46 },
-  knife: { y: 196, x0: 716, x1: 896, speed: 130, w: 34 },
+  knife: { y: 196, x0: 716, x1: 856, speed: 130, w: 34 },
 };
 
 // Solid rectangles the turkey, farmer and dog cannot walk through.
 // The outer fence is handled separately so the gate can stay open.
 export const WALLS = [
-  { x: 240, y: 84, w: 14, h: 150 },   // west fence run
+  { x: 240, y: 84, w: 14, h: 136 },   // west fence run
   { x: 240, y: 300, w: 14, h: 120 },  // west fence run, lower half
-  { x: 470, y: 60, w: 14, h: 130 },   // middle fence, upper half
-  { x: 470, y: 260, w: 14, h: 110 },  // middle fence, lower half
+  { x: 470, y: 60, w: 14, h: 120 },   // middle fence, upper half
+  { x: 470, y: 270, w: 14, h: 100 },  // middle fence, lower half
   { x: 250, y: 396, w: 210, h: 14 },  // south fence run
   { x: 560, y: 396, w: 120, h: 14 },  // south fence run, east half
   { x: 696, y: 36, w: 228, h: 148 },  // farmhouse block
@@ -83,19 +86,19 @@ export const TUNE = {
   dashTime: 0.22,
   dashCooldown: 1.1,
   dashNoiseRadius: 130,
-  farmerWalk: 58,
-  farmerChase: 128,
-  farmerConeRange: 270,
-  farmerConeHalfAngle: 0.52,
+  farmerWalk: 52,
+  farmerChase: 118,
+  farmerConeRange: 225,
+  farmerConeHalfAngle: 0.46,
   dogWalk: 92,
-  dogConeRange: 190,
+  dogConeRange: 170,
   dogConeHalfAngle: 0.61,
-  meterFillFarmer: 52,
-  meterFillDog: 40,
+  meterFillFarmer: 40,
+  meterFillDog: 34,
   meterFillOven: 38,
-  meterDrainDark: 26,
+  meterDrainDark: 34,
   meterDrainHide: 70,
-  chaseSeconds: 3.2,
+  chaseSeconds: 2.6,
   invulnerableSeconds: 2.0,
   cornScore: 50,
   keyScore: 150,

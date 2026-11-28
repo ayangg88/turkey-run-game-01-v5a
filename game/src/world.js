@@ -253,6 +253,9 @@ export function update(game, dt, move, actions) {
     if (f.chaseLeft <= 0) {
       f.mode = 'patrol';
       f.pause = 1.2;
+      // He lost the trail: the meter drops so the next sighting is a fresh
+      // scare instead of an instant re-chase while he stands next to you.
+      game.spotted = Math.min(game.spotted, 35);
       addMessage(game, 'The farmer lost you…', '#cfe3ff');
     }
   } else if (f.pause > 0) {
@@ -306,9 +309,12 @@ export function update(game, dt, move, actions) {
   const seenByDog = !hiding && game.invulnerable <= 0
     && insideCone(d.x, d.y, d.facing, TUNE.dogConeRange, TUNE.dogConeHalfAngle, t.x, t.y);
   const wasSpotted = game.spotted;
-  if (seenByFarmer) game.spotted += TUNE.meterFillFarmer * dt;
+  // Sneaking keeps a low profile: the cones fill the meter less than half
+  // as fast, so slow and careful beats fast and seen.
+  const sneakFactor = t.sneaking ? 0.45 : 1;
+  if (seenByFarmer) game.spotted += TUNE.meterFillFarmer * sneakFactor * dt;
   if (seenByDog) {
-    game.spotted += TUNE.meterFillDog * dt;
+    game.spotted += TUNE.meterFillDog * sneakFactor * dt;
     if (d.barkCooldown <= 0) {
       audio.playBark();
       d.barkCooldown = 1.4;

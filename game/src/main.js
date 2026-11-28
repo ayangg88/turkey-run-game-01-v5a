@@ -20,6 +20,8 @@ bindInput(canvas);
 const params = new URLSearchParams(window.location.search);
 const seed = Number(params.get('seed') || 1) || 1;
 let game = newGame(seed);
+// Debug handle for automated playtests: read-only view of the live state.
+Object.defineProperty(window, '__game', { get: () => game });
 let frozen = false;
 const shot = params.get('shot');
 if (shot) {
